@@ -370,7 +370,8 @@ const prosePage = ({ file, path, kicker, title, description, content }) => ({
   }),
 });
 
-const barberContacts = barbers.filter((b) => b.phone).map((b) => `<li>${b.name}: <a href="${tel(b.phone)}">${b.phone}</a></li>`).join('');
+// General questions / problems go to the shop contact only (set in config.mjs).
+const shopContact = `${site.contact.name} (${site.contact.role}) at <a href="${tel(site.contact.phone)}">${site.contact.phone}</a>`;
 
 export const privacy = () => prosePage({
   file: 'privacy/index.html',
@@ -393,8 +394,7 @@ export const privacy = () => prosePage({
 <h2>Children</h2>
 <p>This website is not meant for children under 13, and we do not knowingly collect their information.</p>
 <h2>Questions</h2>
-<p>If you have questions about this policy, please call one of our barbers:</p>
-<ul>${barberContacts}</ul>
+<p>If you have questions about this policy, please call ${shopContact}.</p>
 <p>${site.name}, ${fullAddress}</p>`,
 });
 
@@ -418,8 +418,7 @@ export const accessibility = () => prosePage({
 <h2>Known limits</h2>
 <p>Some content comes from other services, such as our barbers’ online booking providers and Google Maps. We can’t fully control how accessible those are, but we’re happy to help you another way.</p>
 <h2>Need help or found a problem?</h2>
-<p>If anything on this site is hard to use, please call one of our barbers and we’ll help you book your appointment directly:</p>
-<ul>${barberContacts}</ul>
+<p>If anything on this site is hard to use, or you find a problem, please call ${shopContact}, and we’ll help you another way.</p>
 <p class="prose__updated">Last reviewed December 2026</p>`,
 });
 

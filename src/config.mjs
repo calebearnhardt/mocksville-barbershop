@@ -32,6 +32,14 @@ export const site = {
   },
 
   ogImage: '/assets/images/og-image.jpg',
+
+  // The ONE person listed for general questions, website problems, and
+  // accessibility help (Privacy & Accessibility pages). Not a booking contact.
+  contact: {
+    name: 'Todd Earnhardt',
+    role: 'Owner',
+    phone: '336-469-6401',
+  },
 };
 
 // ----------------------------------------------------------------------------
