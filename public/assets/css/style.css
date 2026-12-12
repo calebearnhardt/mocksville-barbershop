@@ -420,7 +420,7 @@ main:focus { outline: none; }
 .profile-hero__photo { position: relative; margin: 0 1.1rem 1.1rem 0; }
 .profile-hero__photo::after { content: ''; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem; border: 1px solid var(--gold); border-radius: var(--radius-sm); z-index: 0; }
 .profile-hero__photo img, .profile-hero__photo .photo-placeholder { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); }
-.profile-hero__name { font-size: clamp(2.7rem, 5.5vw, 4.2rem); color: var(--white); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.profile-hero__name { font-size: clamp(2.7rem, 5.5vw, 4.2rem); color: var(--white); letter-spacing: -0.02em; margin-bottom: 1.75rem; }
 .profile-hero__credential { font-family: var(--cond); font-weight: 600; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; }
 .profile-hero__summary { font-size: 1.14rem; color: var(--on-dark-muted); max-width: 600px; margin-bottom: 2rem; }
 .profile-hero__platform { margin: 1.25rem 0 0; font-size: 0.95rem; color: var(--on-dark-muted); }
@@ -441,6 +441,7 @@ main:focus { outline: none; }
 }
 .profile__card h3 { font-family: var(--cond); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 1rem; }
 .profile__facts { margin: 0 0 1.75rem; display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.profile__card h3 + .profile__facts { padding-top: 0; border-top: 0; }
 .profile__facts dt { font-family: var(--cond); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
 .profile__facts dd { margin: 0; }
 .profile__links { display: grid; gap: 0.6rem; justify-items: start; margin-top: 1.4rem; }

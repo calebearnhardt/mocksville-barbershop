@@ -113,7 +113,7 @@ export const home = () => {
     <div class="section-head section-head--center reveal">
       ${eyebrow('Our Barbers', 'eyebrow--light')}
       <h2 class="section-title" id="barbers-title">Meet Your Barbers</h2>
-      <p class="lede">Every barber has their own experience, style, and approach. Choose your barber and book your next appointment directly with them.</p>
+      <p class="lede">Together, our barbers bring ${site.combinedExperience}. Choose your barber and book your next appointment directly with them.</p>
     </div>
     <div class="barber-grid">
       ${barbers.map(barberCard).join('')}
@@ -136,7 +136,7 @@ export const home = () => {
       <p>Mocksville Barbershop is a family-friendly barbershop located on Court Square in downtown Mocksville, North Carolina. We believe in providing personalized service in a comfortable, welcoming environment. Our barbers take pride in their craft and enjoy building lasting relationships with the people they serve.</p>
       <ul class="checklist">
         <li>${icon('check')}Personalized barbering services</li>
-        <li>${icon('check')}Experienced local barbers</li>
+        <li>${icon('check')}Local barbers with ${site.combinedExperience}</li>
         <li>${icon('check')}Relaxed, stress-free environment</li>
         <li>${icon('check')}Convenient downtown Mocksville location</li>
         <li>${icon('check')}Appointment-only service</li>
@@ -204,8 +204,8 @@ export const barberPage = (b) => {
       <div class="profile-hero__content">
         ${eyebrow(b.title, 'eyebrow--light')}
         <h1 class="profile-hero__name">${b.name}</h1>
-        <p class="profile-hero__credential">${b.credential}</p>
-        <p class="profile-hero__summary">${b.summary}</p>
+        ${b.credential ? `<p class="profile-hero__credential">${b.credential}</p>` : ''}
+        ${b.summary ? `<p class="profile-hero__summary">${b.summary}</p>` : ''}
         ${bookable ? '' : notAcceptingBadge('not-accepting--lg')}
         <div class="btn-row">
           ${bookButton(b, { cls: 'btn btn--primary btn--lg' })}
@@ -228,10 +228,10 @@ export const barberPage = (b) => {
       ${b.bio.map((p) => `<p>${p}</p>`).join('\n      ')}
     </div>
     <aside class="profile__card reveal" style="--d:90ms" aria-label="${b.first} at a glance">
-      <h3>${b.specialtiesLabel}</h3>
+      ${b.specialties?.length ? `<h3>${b.specialtiesLabel}</h3>
       <ul class="checklist checklist--compact">
         ${b.specialties.map((s) => `<li>${icon('check')}${s}</li>`).join('')}
-      </ul>
+      </ul>` : `<h3>Contact ${b.first}</h3>`}
       <dl class="profile__facts">
         ${b.phone ? `<div><dt>Phone</dt><dd>${phoneLink(b)}</dd></div>` : ''}
         <div><dt>Booking</dt><dd>${bookable ? `Online through ${b.booking.platform}` : 'Not currently accepting new clients'}</dd></div>
@@ -282,9 +282,9 @@ ${bookable
     html: layout({
       path,
       active: 'barbers',
-      title: `${b.name}, ${b.title.split(' · ')[0]} | Mocksville Barbershop`,
+      title: `${b.name}, ${b.title} | Mocksville Barbershop`,
       description: bookable
-        ? `Book with ${b.name} at Mocksville Barbershop on Court Square in downtown Mocksville, NC. ${b.credential}.`
+        ? `Book with ${b.name}, barber at Mocksville Barbershop on Court Square in downtown Mocksville, NC. Book online by appointment.`
         : `${b.name}, ${b.title} of Mocksville Barbershop on Court Square in downtown Mocksville, NC. Not currently accepting new clients.`,
       ogImage: b.photo || site.ogImage,
       schema: [

@@ -8,6 +8,8 @@ export const site = {
   name: 'Mocksville Barbershop',
   url: 'https://mocksvillebarbershop.com', // no trailing slash
   tagline: 'A Family-Friendly Barbershop on Court Square',
+  // Shown in the Meet Your Barbers heading area
+  combinedExperience: 'over 50 years of combined barbering experience',
   description:
     'Mocksville Barbershop is a family-friendly, appointment-only barbershop on Court Square in downtown Mocksville, NC. Choose your barber and book online.',
 
@@ -58,8 +60,7 @@ export const barbers = [
     name: 'Amanda Dwiggins',
     first: 'Amanda',
     pronoun: 'her',
-    title: 'Barber · 13 Years of Experience',
-    credential: '13 years of experience · Davie County native',
+    title: 'Barber',
     phone: '336-930-3286',
     booking: {
       url: 'https://booksy.com/en-us/841410_amanda-mocksville-barbershop_hair-salon_26646_mocksville',
@@ -70,24 +71,19 @@ export const barbers = [
     photoSmall: '/assets/images/barbers/amanda-500.jpg',
     photoPosition: '50% 15%',
     photoAlt: 'Amanda Dwiggins, barber at Mocksville Barbershop',
-    summary:
-      'Amanda was born and raised in Davie County and has been cutting hair for 13 years. She is passionate about providing quality haircuts and takes pride in attention to detail, consistency, and creating a welcoming experience for every client.',
     bioIntro: 'In her own words',
     bio: [
-      'Hi, I’m Amanda Dwiggins. I was born and raised in Davie County, and I’ve been cutting hair for 13 years. I’m deeply passionate about the quality of every cut I give.',
+      'Hi, I’m Amanda Dwiggins. I was born and raised in Davie County, and I’m deeply passionate about the quality of every cut I give.',
       'There’s something about a clean, quality cut that builds confidence, and I take real pride in delivering that to every client who sits in my chair.',
       'Now working at Mocksville Barbershop, I’m building my clientele and would love to have you as a client. If you’re looking for someone committed to detail and consistency, with good energy in the chair, book your next appointment with me.',
     ],
-    specialtiesLabel: 'Highlights',
-    specialties: ['13 years of experience', 'Detail & consistency', 'Davie County native'],
   },
   {
     slug: 'jody-blackwelder',
     name: 'Jody Blackwelder',
     first: 'Jody',
     pronoun: 'his',
-    title: 'Barber Since 1996',
-    credential: 'Barbering since 1996 · At Mocksville Barbershop since 2016',
+    title: 'Barber',
     phone: '336-757-6571',
     booking: {
       url: 'https://square.site/book/QGKY07JND2SPG/jody-blackwelder-mocksville-barbershop-mocksville-nc',
@@ -98,24 +94,19 @@ export const barbers = [
     photoSmall: '/assets/images/barbers/jody-500.jpg',
     photoPosition: '50% 30%',
     photoAlt: 'Jody Blackwelder, barber at Mocksville Barbershop',
-    summary:
-      'Jody has been a barber since 1996 and joined Mocksville Barbershop in 2016. He learned the craft alongside his father and enjoys serving the local community. Jody is passionate about the outdoors, local history, faith, and building relationships with his clients.',
     bioIntro: 'In his own words',
     bio: [
-      'I have been a barber since 1996, a craft I learned alongside my father, William (WH) Blackwelder, at Reynolda Manor Barbershop. Since joining Mocksville Barbershop in 2016, I’ve enjoyed serving this community both behind the chair and beyond it.',
+      'I learned the craft of barbering alongside my father, William (WH) Blackwelder, at Reynolda Manor Barbershop. Since joining Mocksville Barbershop, I’ve enjoyed serving this community both behind the chair and beyond it.',
       'Outside of the shop, I am an avid outdoorsman and a person of deep faith. I’m the founder of G7Life.com, where I host a podcast focused on faith in action, and I’m passionate about the outdoor lifestyle through GEN7 Outdoors and Outdoor Crusade.',
       'Whether we’re talking about local history, the best hunting spots, or sharing a word of encouragement, I look forward to being your personal barber.',
     ],
-    specialtiesLabel: 'In the chair',
-    specialties: ['Barbering since 1996', 'Classic cuts', 'Good conversation'],
   },
   {
     slug: 'todd-earnhardt',
     name: 'Todd Earnhardt',
     first: 'Todd',
     pronoun: 'his',
-    title: 'Owner & Master Barber',
-    credential: 'Over a decade as owner · Business cuts, flat tops & fades',
+    title: 'Owner & Barber',
     phone: '336-469-6401',
     // Set to true to bring back Todd's "Book with Todd" buttons.
     acceptingNewClients: false,
@@ -127,9 +118,7 @@ export const barbers = [
     photo: '/assets/images/barbers/todd.jpg',
     photoSmall: '/assets/images/barbers/todd-500.jpg',
     photoPosition: '50% 20%',
-    photoAlt: 'Todd Earnhardt, owner and Master Barber, standing behind a barber chair at Mocksville Barbershop',
-    summary:
-      'Owner of Mocksville Barbershop, proudly serving the Mocksville community for over a decade.',
+    photoAlt: 'Todd Earnhardt, owner of Mocksville Barbershop, standing behind a barber chair at Mocksville Barbershop',
     bioIntro: 'A note from Todd',
     bio: [
       'My name is Todd Earnhardt, and I am the owner of Mocksville Barbershop, where I have proudly served the Mocksville community for over a decade.',
@@ -140,7 +129,5 @@ export const barbers = [
     // 'For over a decade Todd Earnhardt has been the owner and a Master Barber at Mocksville Barbershop. Todd enjoys working with his clients to create unique looks that help them feel great.',
     // 'He specializes in any kind of haircut, from business cuts and flat tops to fades. Todd creates a relaxing, stress-free environment for his clients and looks forward to making you look and feel your best.',
     // 'When Todd isn’t working in the barbershop, he can be found spending time with his family, gardening, surf fishing along the North Carolina coast, or chasing whitetails in the Midwest.',
-    specialtiesLabel: 'Specialties',
-    specialties: ['Business cuts', 'Flat tops', 'Fades'],
   },
 ];
