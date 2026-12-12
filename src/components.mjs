@@ -35,8 +35,17 @@ export const icon = (name, cls = 'icon') =>
 export const eyebrow = (text, cls = '') => `<p class="eyebrow ${cls}">${text}</p>`;
 export const stripe = (cls = '') => `<div class="pole-stripe ${cls}" aria-hidden="true"></div>`;
 
+/** False when a barber has `acceptingNewClients: false` or no booking link. */
+export const isBookable = (b) => b.acceptingNewClients !== false && !!b.booking?.url;
+export const bookableBarbers = () => barbers.filter(isBookable);
+
+export const notAcceptingBadge = (cls = '') =>
+  `<p class="not-accepting ${cls}">${icon('user')}<span>Not currently accepting new clients</span></p>`;
+
 export const bookButton = (b, { cls = 'btn btn--primary', label } = {}) =>
-  `<a class="${cls}" href="${esc(b.booking.url)}" ${NEW_TAB}>${label || `Book with ${b.first}`}${newTabNote}</a>`;
+  isBookable(b)
+    ? `<a class="${cls}" href="${esc(b.booking.url)}" ${NEW_TAB}>${label || `Book with ${b.first}`}${newTabNote}</a>`
+    : '';
 
 export const phoneLink = (b, cls = 'phone-link') =>
   b.phone ? `<a class="${cls}" href="${tel(b.phone)}">${icon('phone')}<span><span class="sr-only">Call ${esc(b.first)} at </span>${b.phone}</span></a>` : '';
@@ -61,14 +70,13 @@ export const barberCard = (b, i = 0) => `
   <div class="barber-card__body">
     ${eyebrow(b.title)}
     <h3 class="barber-card__name"><a href="/barbers/${b.slug}/">${b.name}</a></h3>
-    <p class="barber-card__summary">${b.summary}</p>
-    <ul class="barber-card__meta">
-      <li>${icon('scissors')}<span>${b.credential}</span></li>
-      ${b.phone ? `<li>${phoneLink(b)}</li>` : ''}
-    </ul>
+    ${isBookable(b) ? '' : notAcceptingBadge()}
+    ${b.phone ? `<ul class="barber-card__meta"><li>${phoneLink(b)}</li></ul>` : ''}
     <div class="barber-card__actions">
-      ${bookButton(b, { cls: 'btn btn--primary btn--block' })}
-      <a class="link-arrow" href="/barbers/${b.slug}/">View ${b.first}’s profile ${icon('arrowRight')}</a>
+      ${isBookable(b)
+        ? `${bookButton(b, { cls: 'btn btn--primary btn--block' })}
+      <a class="link-arrow" href="/barbers/${b.slug}/">View ${b.first}’s profile ${icon('arrowRight')}</a>`
+        : `<a class="btn btn--outline-light btn--block" href="/barbers/${b.slug}/">View ${b.first}’s profile</a>`}
     </div>
   </div>
 </article>`;

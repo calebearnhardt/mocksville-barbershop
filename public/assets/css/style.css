@@ -263,6 +263,19 @@ main:focus { outline: none; }
 .feature__icon .icon { width: 22px; height: 22px; }
 .feature h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
 .feature p { margin: 0; color: var(--muted); }
+.feature .feature__address { margin-top: 0.35rem; font-weight: 600; color: var(--text); }
+
+/* "Not currently accepting new clients" */
+.not-accepting {
+  display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start;
+  margin: 0 0 1.2rem; padding: 0.45rem 0.8rem; border-radius: var(--radius-sm);
+  font-family: var(--cond); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gold-light); background: rgba(188, 154, 99, 0.12); border: 1px solid rgba(188, 154, 99, 0.4);
+}
+.not-accepting .icon { width: 1em; height: 1em; }
+.not-accepting--lg { font-size: 0.95rem; margin-bottom: 1.6rem; }
+.book-row .not-accepting { color: var(--gold-deep); background: var(--cream); border-color: rgba(125, 94, 49, 0.35); margin: 0; }
+.profile-hero__platform a { color: var(--gold-light); }
 @media (max-width: 860px) { .appt__grid { grid-template-columns: 1fr; } }
 
 /* ---------- barber cards ---------- */

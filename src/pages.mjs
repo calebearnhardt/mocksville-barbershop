@@ -3,10 +3,12 @@ import { site, barbers } from './config.mjs';
 import {
   layout, barberCard, barberPhoto, bookButton, phoneLink, directionsButton,
   icon, eyebrow, esc, tel, fullAddress, businessSchema,
+  isBookable, bookableBarbers, notAcceptingBadge,
 } from './components.mjs';
 
-const names = barbers.map((b) => b.first);
-const nameList = names.length > 1 ? `${names.slice(0, -1).join(', ')}, or ${names.at(-1)}` : names[0];
+// Only barbers taking new clients are suggested in "Pick ___" copy.
+const names = bookableBarbers().map((b) => b.first);
+const nameList = names.length > 2 ? `${names.slice(0, -1).join(', ')}, or ${names.at(-1)}` : names.join(' or ');
 
 // ---------- shared sections -------------------------------------------------
 const howItWorks = (headingTag = 'h2') => `
@@ -100,7 +102,7 @@ export const home = () => {
       </li>
       <li class="feature reveal" style="--d:180ms">
         <span class="feature__icon">${icon('pin')}</span>
-        <div><h3>Convenient Location</h3><p>Located right on Court Square in downtown Mocksville.</p></div>
+        <div><h3>Convenient Location</h3><p>Located right on Court Square in downtown Mocksville.</p><p class="feature__address">${site.address.street}, ${site.address.city}, ${site.address.state}</p></div>
       </li>
     </ul>
   </div>
@@ -190,6 +192,8 @@ ${ctaBand({ button: '<a class="btn btn--cream btn--lg" href="#barbers">Choose Yo
 // ---------- BARBER PROFILE PAGES -------------------------------------------
 export const barberPage = (b) => {
   const others = barbers.filter((o) => o.slug !== b.slug);
+  const bookable = isBookable(b);
+  const open = bookableBarbers().filter((o) => o.slug !== b.slug); // barbers taking new clients
   const path = `/barbers/${b.slug}/`;
   const body = `
 <section class="profile-hero">
@@ -202,11 +206,14 @@ export const barberPage = (b) => {
         <h1 class="profile-hero__name">${b.name}</h1>
         <p class="profile-hero__credential">${b.credential}</p>
         <p class="profile-hero__summary">${b.summary}</p>
+        ${bookable ? '' : notAcceptingBadge('not-accepting--lg')}
         <div class="btn-row">
           ${bookButton(b, { cls: 'btn btn--primary btn--lg' })}
           ${b.phone ? `<a class="btn btn--outline-light btn--lg" href="${tel(b.phone)}">${icon('phone')}Call ${b.phone}</a>` : ''}
         </div>
-        <p class="profile-hero__platform">Books online through ${b.booking.platform} · By appointment only</p>
+        <p class="profile-hero__platform">${bookable
+          ? `Books online through ${b.booking.platform} · By appointment only`
+          : `New clients: ${open.map((o) => `<a href="/barbers/${o.slug}/">meet ${o.first}</a>`).join(' or ')}, who are welcoming new customers.`}</p>
       </div>
     </div>
   </div>
@@ -227,7 +234,7 @@ export const barberPage = (b) => {
       </ul>
       <dl class="profile__facts">
         ${b.phone ? `<div><dt>Phone</dt><dd>${phoneLink(b)}</dd></div>` : ''}
-        <div><dt>Booking</dt><dd>Online through ${b.booking.platform}</dd></div>
+        <div><dt>Booking</dt><dd>${bookable ? `Online through ${b.booking.platform}` : 'Not currently accepting new clients'}</dd></div>
         <div><dt>Location</dt><dd>${site.address.street}<br>${site.address.city}, ${site.address.state} ${site.address.zip}</dd></div>
       </dl>
       ${bookButton(b, { cls: 'btn btn--primary btn--block' })}
@@ -239,11 +246,17 @@ export const barberPage = (b) => {
   </div>
 </section>
 
-${ctaBand({
-  title: `Book With ${b.first}`,
-  text: `Choose a time that works for you. ${b.first} manages ${b.pronoun} own schedule and clients.`,
-  button: bookButton(b, { cls: 'btn btn--cream btn--lg', label: 'Book Now' }),
-})}
+${bookable
+  ? ctaBand({
+      title: `Book With ${b.first}`,
+      text: `Choose a time that works for you. ${b.first} manages ${b.pronoun} own schedule and clients.`,
+      button: bookButton(b, { cls: 'btn btn--cream btn--lg', label: 'Book Now' }),
+    })
+  : ctaBand({
+      title: 'New to Mocksville Barbershop?',
+      text: `${open.map((o) => o.first).join(' and ')} ${open.length > 1 ? 'are' : 'is'} welcoming new clients. Book your next appointment online.`,
+      button: `<div class="btn-row btn-row--center">${open.map((o) => bookButton(o, { cls: 'btn btn--cream btn--lg' })).join('')}</div>`,
+    })}
 
 <section class="section section--cream" aria-labelledby="others-title">
   <div class="container">
@@ -270,7 +283,9 @@ ${ctaBand({
       path,
       active: 'barbers',
       title: `${b.name}, ${b.title.split(' · ')[0]} | Mocksville Barbershop`,
-      description: `Book with ${b.name} at Mocksville Barbershop on Court Square in downtown Mocksville, NC. ${b.credential}.`,
+      description: bookable
+        ? `Book with ${b.name} at Mocksville Barbershop on Court Square in downtown Mocksville, NC. ${b.credential}.`
+        : `${b.name}, ${b.title} of Mocksville Barbershop on Court Square in downtown Mocksville, NC. Not currently accepting new clients.`,
       ogImage: b.photo || site.ogImage,
       schema: [
         {
@@ -315,7 +330,7 @@ ${pageHero({
         <div class="book-row__info">
           ${eyebrow(b.title)}
           <h2 class="book-row__name"><a href="/barbers/${b.slug}/">${b.name}</a></h2>
-          <p class="book-row__meta">Books online through ${b.booking.platform}</p>
+          <p class="book-row__meta">${isBookable(b) ? `Books online through ${b.booking.platform}` : 'Not currently accepting new clients'}</p>
         </div>
         <div class="book-row__actions">
           ${bookButton(b)}
