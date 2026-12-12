@@ -1,0 +1,61 @@
+[build]
+  command = "node build.mjs"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ---- Security headers (same as House of Styles) ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ---- Cache images/CSS/JS for a week ----
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# ---- Old WordPress URLs -> new pages (keeps old links & Google results working) ----
+[[redirects]]
+  from = "/toddearnhardt/*"
+  to = "/barbers/todd-earnhardt/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/jodyblackwelder/*"
+  to = "/barbers/jody-blackwelder/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/amanda-dwiggins/*"
+  to = "/barbers/amanda-dwiggins/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about/*"
+  to = "/#about"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/privacy-policy/*"
+  to = "/privacy/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/barbers"
+  to = "/#barbers"
+  status = 301
+[[redirects]]
+  from = "/studio/*"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/terms-of-use/*"
+  to = "/privacy/"
+  status = 301
+  force = true
